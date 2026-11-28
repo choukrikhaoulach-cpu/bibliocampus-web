@@ -1,0 +1,17 @@
+<article class="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+  <img [src]="'/images/' + livre().image" [alt]="'Couverture de ' + livre().titre" class="h-56 w-full object-cover" />
+  <div class="flex-1 p-4">
+    <h3 class="font-bold text-brand-900">{{ livre().titre }}</h3>
+    <p class="text-sm text-slate-500">{{ livre().auteur }}</p>
+    <span class="mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold"
+          [class]="livre().dispo ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'">
+      {{ livre().dispo ? 'Disponible' : 'Indisponible' }}
+    </span>
+  </div>
+  <div class="flex gap-2 p-4 pt-0">
+    <button type="button" (click)="details.emit(livre())"
+            class="flex-1 rounded-lg border border-brand-500 px-3 py-2 text-sm font-semibold text-brand-500 hover:bg-brand-500 hover:text-white">Détails</button>
+    <button type="button" [disabled]="!livre().dispo" (click)="reserver.emit(livre())"
+            class="flex-1 rounded-lg bg-brand-500 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-900 disabled:cursor-not-allowed disabled:bg-slate-300">Réserver</button>
+  </div>
+</article>

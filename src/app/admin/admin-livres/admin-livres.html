@@ -1,0 +1,25 @@
+<section class="mx-auto max-w-6xl px-4 py-10">
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-bold text-brand-900">Administration – Livres</h1>
+    <a routerLink="nouveau" class="rounded-lg bg-brand-500 px-4 py-2 font-semibold text-white hover:bg-brand-900">+ Nouveau livre</a>
+  </div>
+  <div class="mt-6 overflow-x-auto rounded-lg bg-white shadow-sm">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-brand-900 text-white">
+        <tr><th class="p-3">ID</th><th class="p-3">Titre</th><th class="p-3">Auteur</th><th class="p-3">Genre</th><th class="p-3">Dispo</th><th class="p-3">Actions</th></tr>
+      </thead>
+      <tbody>
+        @for (l of ressource.value() ?? []; track l.id) {
+          <tr class="border-t border-slate-100 odd:bg-slate-50">
+            <td class="p-3">{{ l.id }}</td><td class="p-3 font-medium">{{ l.titre }}</td>
+            <td class="p-3">{{ l.auteur }}</td><td class="p-3">{{ l.genre }}</td><td class="p-3">{{ l.dispo ? 'Oui' : 'Non' }}</td>
+            <td class="space-x-2 p-3">
+              <a [routerLink]="[l.id, 'modifier']" class="rounded border border-brand-500 px-3 py-1 text-brand-500 hover:bg-brand-500 hover:text-white">Modifier</a>
+              <button type="button" (click)="supprimer(l)" class="rounded border border-red-500 px-3 py-1 text-red-600 hover:bg-red-500 hover:text-white">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

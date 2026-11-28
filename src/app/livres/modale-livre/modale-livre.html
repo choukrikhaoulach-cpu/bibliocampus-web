@@ -1,0 +1,27 @@
+<div class="fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-4"
+     (click)="fermer.emit()" role="dialog" aria-modal="true" [attr.aria-label]="livre().titre">
+  <div class="w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-2xl" (click)="$event.stopPropagation()">
+    <header class="flex items-center justify-between bg-brand-900 px-6 py-4 text-white">
+      <h2 class="text-lg font-bold">{{ livre().titre }}</h2>
+      <button type="button" aria-label="Fermer" class="text-2xl leading-none" (click)="fermer.emit()">×</button>
+    </header>
+    <div class="grid gap-6 p-6 md:grid-cols-3">
+      <img [src]="'/images/' + livre().image" [alt]="livre().titre" class="w-full rounded-lg object-cover" />
+      <div class="space-y-2 md:col-span-2">
+        <p><strong>Auteur :</strong> {{ livre().auteur }}</p>
+        <p><strong>Genre :</strong> {{ livre().genre }}</p>
+        <p><strong>Disponibilité :</strong>
+          <span class="ml-1 rounded-full px-3 py-1 text-xs font-semibold"
+                [class]="livre().dispo ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'">
+            {{ livre().dispo ? 'Disponible' : 'Indisponible' }}</span></p>
+        <a [routerLink]="['/catalogue', livre().id]" class="inline-block text-brand-500 underline"
+(click)="fermer.emit()">Voir la fiche complète</a>
+      </div>
+    </div>
+    <footer class="flex justify-end gap-3 bg-slate-50 px-6 py-4">
+      <button type="button" class="rounded-lg bg-slate-200 px-4 py-2" (click)="fermer.emit()">Fermer</button>
+      <button type="button" [disabled]="!livre().dispo" (click)="reserver.emit(livre())"
+              class="rounded-lg bg-brand-500 px-4 py-2 font-semibold text-white hover:bg-brand-900 disabled:bg-slate-300">Réserver</button>
+    </footer>
+  </div>
+</div>

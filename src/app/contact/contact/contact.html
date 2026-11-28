@@ -1,0 +1,41 @@
+<section class="mx-auto my-10 max-w-xl rounded-xl bg-white p-6 shadow-lg md:p-10">
+  <h1 class="mb-6 text-3xl font-bold text-brand-900">Contact</h1>
+  <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate class="space-y-5">
+    <div>
+      <label for="nom" class="block font-semibold text-brand-900">Nom *</label>
+      <input id="nom" type="text" formControlName="nom" class="mt-1 w-full rounded-lg border-2 border-slate-300 px-3 py-2 outline-none focus:border-brand-500" />
+      <app-erreur-champ [erreurs]="form.controls.nom.errors" [visible]="form.controls.nom.touched || form.controls.nom.dirty" />
+    </div>
+    <div>
+      <label for="email" class="block font-semibold text-brand-900">Email *</label>
+      <input id="email" type="email" formControlName="email" class="mt-1 w-full rounded-lg border-2 border-slate-300 px-3 py-2 outline-none focus:border-brand-500" />
+      <app-erreur-champ [erreurs]="form.controls.email.errors" [visible]="form.controls.email.touched || form.controls.email.dirty" />
+    </div>
+    <div>
+      <label for="sujet" class="block font-semibold text-brand-900">Sujet *</label>
+      <select id="sujet" formControlName="sujet" class="mt-1 w-full rounded-lg border-2 border-slate-300 px-3 py-2 outline-none focus:border-brand-500">
+        <option value="">-- Choisir --</option>
+        <option value="question">Question</option>
+        <option value="reservation">Réservation</option>
+        <option value="suggestion">Suggestion</option>
+        <option value="autre">Autre</option>
+      </select>
+      <app-erreur-champ [erreurs]="form.controls.sujet.errors" [visible]="form.controls.sujet.touched || form.controls.sujet.dirty" />
+    </div>
+    <div>
+      <label for="message" class="block font-semibold text-brand-900">Message *</label>
+      <textarea id="message" rows="6" formControlName="message"
+                class="mt-1 w-full rounded-lg border-2 border-slate-300 px-3 py-2 outline-none focus:border-brand-500"></textarea>
+      <div class="flex justify-between text-sm">
+        <app-erreur-champ [erreurs]="form.controls.message.errors" [visible]="form.controls.message.touched || form.controls.message.dirty" />
+        <span [class]="restants() < 0 ? 'text-red-600' : restants() < 50 ? 'text-amber-600' : 'text-slate-500'">
+          {{ restants() }} caractère(s) restant(s)
+        </span>
+      </div>
+    </div>
+    <button type="submit" [disabled]="envoi()"
+            class="w-full rounded-lg bg-brand-900 py-3 text-lg font-semibold text-white hover:bg-brand-500 disabled:bg-slate-400">
+      {{ envoi() ? 'Envoi…' : 'Envoyer' }}
+    </button>
+  </form>
+</section>

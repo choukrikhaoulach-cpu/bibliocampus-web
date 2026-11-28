@@ -1,0 +1,44 @@
+<section class="mx-auto max-w-xl px-4 py-10">
+  <h1 class="mb-6 text-3xl font-bold text-brand-900">{{ id() ? 'Modifier le livre' : 'Nouveau livre' }}</h1>
+  <form [formGroup]="form" (ngSubmit)="enregistrer()" novalidate class="space-y-4 rounded-lg bg-white p-6 shadow-sm">
+    <div>
+      <label for="titre" class="block font-semibold text-brand-900">Titre *</label>
+      <input id="titre" type="text" formControlName="titre"
+             class="mt-1 w-full rounded-lg border-2 px-3 py-2 outline-none focus:border-brand-500"
+             [class.border-red-500]="form.controls.titre.invalid && form.controls.titre.touched"
+             [class.border-slate-300]="!(form.controls.titre.invalid && form.controls.titre.touched)" />
+      <app-erreur-champ [erreurs]="form.controls.titre.errors" [visible]="form.controls.titre.touched" />
+    </div>
+    <div>
+      <label for="auteur" class="block font-semibold text-brand-900">Auteur *</label>
+      <input id="auteur" type="text" formControlName="auteur"
+             class="mt-1 w-full rounded-lg border-2 px-3 py-2 outline-none focus:border-brand-500"
+             [class.border-red-500]="form.controls.auteur.invalid && form.controls.auteur.touched"
+             [class.border-slate-300]="!(form.controls.auteur.invalid && form.controls.auteur.touched)" />
+      <app-erreur-champ [erreurs]="form.controls.auteur.errors" [visible]="form.controls.auteur.touched" />
+    </div>
+    <div>
+      <label for="genre" class="block font-semibold text-brand-900">Genre *</label>
+      <select id="genre" formControlName="genre"
+              class="mt-1 w-full rounded-lg border-2 border-slate-300 px-3 py-2 outline-none focus:border-brand-500">
+        @for (g of ['Roman', 'Dystopie', 'SF', 'Fantasy', 'Aventure']; track g) { <option [value]="g">{{ g }}</option> }
+      </select>
+      <app-erreur-champ [erreurs]="form.controls.genre.errors" [visible]="form.controls.genre.touched" />
+    </div>
+    <div>
+      <label for="image" class="block font-semibold text-brand-900">Image (nom de fichier)</label>
+      <input id="image" type="text" formControlName="image"
+             class="mt-1 w-full rounded-lg border-2 px-3 py-2 outline-none focus:border-brand-500"
+             [class.border-red-500]="form.controls.image.invalid && form.controls.image.touched"
+             [class.border-slate-300]="!(form.controls.image.invalid && form.controls.image.touched)" />
+      <app-erreur-champ [erreurs]="form.controls.image.errors" [visible]="form.controls.image.touched" />
+    </div>
+    <label class="flex items-center gap-2">
+      <input type="checkbox" formControlName="dispo" /> Disponible
+    </label>
+    <div class="flex justify-end gap-3">
+      <a routerLink="/admin/livres" class="rounded-lg bg-slate-200 px-4 py-2">Annuler</a>
+      <button type="submit" class="rounded-lg bg-brand-500 px-4 py-2 font-semibold text-white hover:bg-brand-900">Enregistrer</button>
+    </div>
+  </form>
+</section>

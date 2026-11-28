@@ -1,0 +1,78 @@
+<section class="bg-brand-900 py-12 text-center text-white">
+  <h1 class="text-4xl font-bold">Notre catalogue</h1>
+  <p class="mt-2 text-slate-300">{{ livresFiltres().length }} ouvrage(s)</p>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-8">
+  <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <input #champ type="search" placeholder="Rechercher un titre, un auteur…" (input)="recherche.set(champ.value)"
+           class="w-full rounded-lg border border-slate-300 px-4 py-2 focus:border-brand-500 focus:outline-none md:max-w-md" />
+    <div class="flex items-center gap-2">
+      <label for="tri" class="text-sm text-slate-600">Trier par</label>
+      <select id="tri" (change)="tri.set($any($event.target).value)"
+              class="rounded-lg border border-slate-300 px-3 py-1 text-sm focus:border-brand-500 focus:outline-none">
+        <option value="titre">Titre</option>
+        <option value="auteur">Auteur</option>
+      </select>
+    </div>
+  </div>
+
+  <nav class="mt-4 flex flex-wrap gap-2" aria-label="Filtrer par genre">
+    <a routerLink="/catalogue" class="rounded-full border border-brand-500 px-4 py-1 text-sm"
+       [class]="!genre() ? 'bg-brand-500 text-white' : 'text-brand-500'">Tous</a>
+    @for (g of genres; track g) {
+      <a routerLink="/catalogue" [queryParams]="{ genre: g }" class="rounded-full border border-brand-500 px-4 py-1 text-sm"
+         [class]="genre() === g ? 'bg-brand-500 text-white' : 'text-brand-500'">{{ g }}</a>
+    }
+  </nav>
+
+  @if (ressource.isLoading()) {
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <div class="animate-pulse overflow-hidden rounded-lg bg-white shadow-sm">
+          <div class="h-56 w-full bg-slate-200"></div>
+          <div class="space-y-2 p-4">
+            <div class="h-4 w-3/4 rounded bg-slate-200"></div>
+            <div class="h-3 w-1/2 rounded bg-slate-200"></div>
+            <div class="h-6 w-24 rounded-full bg-slate-200"></div>
+          </div>
+          <div class="flex gap-2 p-4 pt-0">
+            <div class="h-9 flex-1 rounded-lg bg-slate-200"></div>
+            <div class="h-9 flex-1 rounded-lg bg-slate-200"></div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (ressource.error()) {
+    <div class="mt-10 rounded-lg bg-red-50 p-6 text-center text-red-700">
+      Impossible de charger le catalogue.
+      <button type="button" class="ml-2 underline" (click)="ressource.reload()">Réessayer</button>
+    </div>
+  } @else if (livresFiltres().length === 0) {
+    <p class="mt-10 text-center text-slate-500">Aucun résultat trouvé.</p>
+  } @else {
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      @for (livre of livresPage(); track livre.id) {
+        <app-carte-livre [livre]="livre" (details)="selection.set($event)" (reserver)="reserver($event)" />
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav class="mt-10 flex items-center justify-center gap-2" aria-label="Pagination">
+        <a [routerLink]="pageCourante() > 1 ? '/catalogue' : null"
+           [queryParams]="{ genre: genre(), page: pageCourante() - 1 }"
+           [class.pointer-events-none]="pageCourante() === 1" [class.opacity-50]="pageCourante() === 1"
+           class="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">← Précédent</a>
+        <span class="px-3 text-sm text-slate-600">Page {{ pageCourante() }} / {{ totalPages() }}</span>
+        <a [routerLink]="pageCourante() < totalPages() ? '/catalogue' : null"
+           [queryParams]="{ genre: genre(), page: pageCourante() + 1 }"
+           [class.pointer-events-none]="pageCourante() === totalPages()" [class.opacity-50]="pageCourante() === totalPages()"
+           class="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100">Suivant →</a>
+      </nav>
+    }
+  }
+</section>
+
+@if (selection(); as livre) {
+  <app-modale-livre [livre]="livre" (fermer)="selection.set(null)" (reserver)="reserver($event)" />
+}

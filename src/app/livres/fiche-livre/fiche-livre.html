@@ -1,0 +1,17 @@
+<section class="mx-auto max-w-4xl px-4 py-10">
+  <a routerLink="/catalogue" class="text-brand-500 hover:underline">← Retour au catalogue</a>
+  @if (ressource.isLoading()) {
+    <p class="mt-8 text-slate-500">Chargement…</p>
+  } @else if (ressource.error()) {
+    <p class="mt-8 rounded-lg bg-red-50 p-4 text-red-700">Ce livre est introuvable.</p>
+  } @else if (livre(); as l) {
+    <article class="mt-6 grid gap-8 md:grid-cols-3">
+      <img [src]="'/images/' + l.image" [alt]="l.titre" class="rounded-lg shadow-lg" />
+      <div class="md:col-span-2">
+        <h1 class="text-3xl font-bold text-brand-900">{{ l.titre }}</h1>
+        <p class="mt-1 text-slate-500">{{ l.auteur }} · {{ l.genre }}</p>
+        <p class="mt-4">Statut : <strong>{{ l.dispo ? 'Disponible' : 'Indisponible' }}</strong></p>
+      </div>
+    </article>
+  }
+</section>
